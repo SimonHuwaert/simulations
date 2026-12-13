@@ -15,23 +15,20 @@ def sso_sma(i, e):
 
 
 if __name__ == "__main__":
-    inclinations = list(np.arange(50, 100, 5))
+    inclinations = list(np.arange(96.0, 99.01, 0.25))   # SSO only exists above 90 deg
     eccentricities = [0.0]
 
     data_dir = "output/data"
+    os.makedirs(data_dir, exist_ok=True)
     sso_file = os.path.join(data_dir, "conceivable_sso.csv")
-    file_exists = os.path.isfile(sso_file)
 
-    with open(sso_file, mode='w', newline='') as file:
+    with open(sso_file, mode="w", newline="") as file:
         writer = csv.writer(file)
-
-        if os.path.getsize(sso_file) == 0:
-            writer.writerow([
-                "Inclination [deg]",
-                "Semi-major Axis [km]",
-            ])
+        writer.writerow(["Inclination [deg]", "Semi-major Axis [km]", "Altitude [km]"])
+        e = eccentricities[0]
         for i in inclinations:
-            e = eccentricities[0]
+            if np.cos(np.radians(i)) >= 0:
+                continue
             a = sso_sma(i, e)
-            writer.writerow([f"{i:.2f}", f"{a:.2f}"])
+            writer.writerow([f"{i:.2f}", f"{a:.2f}", f"{a - 6378.1363:.1f}"])
 

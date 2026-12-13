@@ -1,0 +1,4 @@
+Scenario,SemiMajorAxis_km,Eccentricity,Inclination_deg,MedianLifetime_yrs,MinLifetime_yrs,MaxLifetime_yrs
+latest,6895.0,0.0,60.0,6.794,6.379,7.181
+ecss,6895.0,0.0,60.0,6.696,6.25,7.112
+montecarlo,6895.0,0.0,60.0,5.926,5.499,6.267

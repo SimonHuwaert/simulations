@@ -416,7 +416,7 @@ def plot_results(lifetime_vs_epoch=False, lifetime_heatmap=False):
 
         # === Custom colormap ===
         colors = [
-            (0.0, "#2ca02c"),  # green
+            (0.0, "#2b9c2b"),  # green
             (0.7, "#ffff00"),  # yellow
             (1.0, "#ff0000")   # red
         ]
@@ -441,7 +441,7 @@ def plot_results(lifetime_vs_epoch=False, lifetime_heatmap=False):
         if len(inclinations) == 1:
             axes = [axes]
 
-        axes = axes.flatten()
+        axes = np.atleast_1d(axes).flatten()
 
         def conditional_min_max(x, threshold):
             return x.min() if x.mean() < threshold else x.max()
