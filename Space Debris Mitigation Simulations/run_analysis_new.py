@@ -13,7 +13,7 @@ summary_output = "lifetime_summary.csv"
 table_output = "lifetime_by_orbit.csv"   # PRINCIPAL OUTPUT: lifetime per orbit x launch month
 
 # Orbit grid. Every combination of the three lists is run for every launch date.
-semi_major_axes = [6895.0]   # km, e.g. [6830.0, 6850.0, 6870.0, 6895.0, 6915.0]  (altitude = a - 6378.137 km)
+semi_major_axes = [6800.0, 6810.0, 6820.0, 6830.0, 6840.0]   # km, e.g. [6830.0, 6850.0, 6870.0, 6895.0, 6915.0]  (altitude = a - 6378.137 km)
 eccentricities = [0.0]       # e.g. [0.0, 0.015]
 inclinations = [60.0]        # deg, e.g. [50.0, 60.0, 70.0]
 
